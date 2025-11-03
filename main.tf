@@ -287,8 +287,8 @@ resource "aws_api_gateway_deployment" "rest_api_deployment" {
   count             = var.enabled && var.create_rest_api && var.create_rest_api_deployment ? 1 : 0
   rest_api_id       = aws_api_gateway_rest_api.rest_api[0].id
   description       = var.api_deployment_description
-  stage_description = var.stage_description
-  variables         = var.rest_variables
+  #stage_description = var.stage_description # remove
+  #variables         = var.rest_variables # remove
   triggers = {
     redeployment = sha1(jsonencode([
       aws_api_gateway_rest_api.rest_api[0].body,
@@ -402,14 +402,14 @@ resource "aws_api_gateway_stage" "rest_api_stage" {
   variables             = var.stage_variables
   xray_tracing_enabled  = var.xray_tracing_enabled
 
-  dynamic "canary_settings" {
-    for_each = var.canary_settings
-    content {
-      percent_traffic          = canary_settings.percent_traffic.value
-      stage_variable_overrides = canary_settings.stage_variable_overrides.value
-      use_stage_cache          = canary_settings.use_stage_cache.value
-    }
-  }
+  # dynamic "canary_settings" { # need remove
+  #   for_each = var.canary_settings
+  #   content {
+  #     percent_traffic          = canary_settings.percent_traffic.value
+  #     stage_variable_overrides = canary_settings.stage_variable_overrides.value
+  #     use_stage_cache          = canary_settings.use_stage_cache.value
+  #   }
+  # }
 
   dynamic "access_log_settings" {
     for_each = var.enable_access_logs == true ? [1] : []
